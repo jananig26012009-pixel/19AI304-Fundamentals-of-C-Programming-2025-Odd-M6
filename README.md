@@ -8,7 +8,7 @@
 | Input | Output                                       |
 |-------|----------------------------------------------|
 | 1     | 101.25&nbsp;&nbsp;201.50&nbsp;&nbsp;301.75&nbsp;&nbsp;402.00&nbsp;&nbsp;502.75 |
-# Date : 
+# Date : 09/12/2026
 # Aim:
 To develop a C program using the static storage class in a function with a parameter and without a return value to display the required output.
 # Algorithm:
@@ -33,7 +33,33 @@ To develop a C program using the static storage class in a function with a param
 ### Step 8:
   Stop
 # Program:
+
+#include <stdio.h>
+
+void display(int n)
+{
+    static float a = 101.25;
+
+    printf("%.2f\t", a);
+
+    a = a + 100.25;
+}
+
+int main()
+{
+    int i;
+
+    for (i = 1; i <= 5; i++)
+    {
+        display(i);
+    }
+
+    return 0;
+}
+
 # Output:
+<img width="527" height="175" alt="Screenshot 2026-12-20 145626" src="https://github.com/user-attachments/assets/7f5ced4b-1afa-400c-a42d-dedb4911cf5c" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -42,7 +68,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-6- Module 6 - FoC
 # Ex.No:27
   Implement a C program to perform arithmetic operations (addition, subtraction, multiplication, division) on two integers using function pointers. The user should input two numbers and select the desired operation from a menu.
-# Date : 
+# Date : 09/12/2026
 # Aim:
   To implement a C program that uses function pointers to perform arithmetic operations (add, subtract, multiply, divide) on two integers based on user choice.
 # Algorithm:
@@ -79,7 +105,84 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+
+#include <stdio.h>
+
+int add(int a, int b)
+{
+    return a + b;
+}
+
+int subtract(int a, int b)
+{
+    return a - b;
+}
+
+int multiply(int a, int b)
+{
+    return a * b;
+}
+
+int divide(int a, int b)
+{
+    return a / b;
+}
+
+int main()
+{
+    int a, b, choice;
+    int (*fp)(int, int);
+
+    printf("Enter two integers: ");
+    scanf("%d %d", &a, &b);
+
+    printf("\n1. Addition");
+    printf("\n2. Subtraction");
+    printf("\n3. Multiplication");
+    printf("\n4. Division");
+
+    printf("\nEnter your choice: ");
+    scanf("%d", &choice);
+
+    switch (choice)
+    {
+        case 1:
+            fp = add;
+            break;
+
+        case 2:
+            fp = subtract;
+            break;
+
+        case 3:
+            fp = multiply;
+            break;
+
+        case 4:
+            if (b == 0)
+            {
+                printf("Division by zero is not possible");
+                return 1;
+            }
+            fp = divide;
+            break;
+
+        default:
+            printf("Invalid choice");
+            return 1;
+    }
+
+    printf("Result = %d", fp(a, b));
+
+    return 0;
+}
+
 # Output:
+<img width="342" height="291" alt="Screenshot 2026-12-20 145800" src="https://github.com/user-attachments/assets/1d85be43-7698-4ca3-b59d-4de8c82a288a" />
+<img width="353" height="276" alt="Screenshot 2026-12-20 145831" src="https://github.com/user-attachments/assets/bd612b10-b797-4d32-a5c5-1d965c5cd4aa" />
+<img width="352" height="363" alt="Screenshot 2026-12-20 145909" src="https://github.com/user-attachments/assets/302992f3-8cbf-4eab-8b74-0c4bd8460ada" />
+<img width="347" height="373" alt="Screenshot 2026-12-20 145951" src="https://github.com/user-attachments/assets/684b0d07-3efc-4733-beba-ae74de08dcbb" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -87,7 +190,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-6- Module 6 - FoC
 # Ex.No:28
   Develop a C program to store details of n employees (employee number, name, and salary) using structures, and display the employee(s) with the highest salary.
-# Date : 
+# Date : 09/12/2026
 # Aim:
   To develop and implement a C program that uses a structure to store employee details (employee number, name, and salary) and determine the employee(s) with the highest salary.
 # Algorithm:
@@ -123,7 +226,67 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+
+#include <stdio.h>
+
+struct employee
+{
+    int empno;
+    char name[50];
+    float salary;
+};
+
+int main()
+{
+    struct employee e[100];
+    int n, i;
+    float max;
+
+    printf("Enter the number of employees: ");
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++)
+    {
+        printf("\nEnter details of employee %d:\n", i + 1);
+
+        printf("Employee Number: ");
+        scanf("%d", &e[i].empno);
+
+        printf("Name: ");
+        scanf("%s", e[i].name);
+
+        printf("Salary: ");
+        scanf("%f", &e[i].salary);
+    }
+
+    max = e[0].salary;
+
+    for (i = 1; i < n; i++)
+    {
+        if (e[i].salary > max)
+        {
+            max = e[i].salary;
+        }
+    }
+
+    printf("\nEmployee(s) with highest salary:\n");
+
+    for (i = 0; i < n; i++)
+    {
+        if (e[i].salary == max)
+        {
+            printf("\nEmployee Number: %d", e[i].empno);
+            printf("\nName: %s", e[i].name);
+            printf("\nSalary: %.2f\n", e[i].salary);
+        }
+    }
+
+    return 0;
+}
+
 # Output:
+<img width="632" height="670" alt="image" src="https://github.com/user-attachments/assets/98b90563-c52d-4fa3-adb6-bfe7f57a9c2a" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -132,7 +295,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-6- Module 6 - FoC
 # Ex.No:29
   Create the C program to calculate the present age of a person by passing structure as a reference.
-# Date : 
+# Date : 09/12/2026
 # Aim:
   To create a C program that uses a structure to store the current date and birth date, and to calculate the person’s present age in years, months, and days by passing the structure as a reference.
 # Algorithm:
@@ -166,7 +329,42 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9:
   Stop
 # Program:
+
+#include <stdio.h>
+
+struct Person
+{
+    int birthYear;
+    int currentYear;
+};
+
+void calculateAge(struct Person *p)
+{
+    int age;
+
+    age = p->currentYear - p->birthYear;
+
+    printf("Present Age = %d", age);
+}
+
+int main()
+{
+    struct Person p;
+
+    printf("Enter birth year: ");
+    scanf("%d", &p.birthYear);
+
+    printf("Enter current year: ");
+    scanf("%d", &p.currentYear);
+
+    calculateAge(&p);
+
+    return 0;
+}
+
 # Output:
+<img width="382" height="221" alt="image" src="https://github.com/user-attachments/assets/293cd037-285b-43a4-b5c3-a1e8f7100746" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -175,7 +373,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-6- Module 6 - FoC
 # Ex.No:30
   Build a C program to demonstrate the use of a pointer to a union. Store an integer value in a union, access it using a union pointer, and display it as both an integer and a character.
-# Date : 
+# Date : 09/12/2026
 # Aim:
   To build a program in C that uses a pointer to a union to store an integer value and display it in both integer and character format.
 # Algorithm:
@@ -202,7 +400,34 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+
+#include <stdio.h>
+
+union Data
+{
+    int i;
+    char ch;
+};
+
+int main()
+{
+    union Data d;
+    union Data *ptr;
+
+    ptr = &d;
+
+    printf("Enter an integer value: ");
+    scanf("%d", &ptr->i);
+
+    printf("Integer value = %d\n", ptr->i);
+    printf("Character value = %c\n", ptr->i);
+
+    return 0;
+}
+
 # Output:
+<img width="417" height="205" alt="image" src="https://github.com/user-attachments/assets/72729d71-037c-4a8c-b10c-aa6675c09bc4" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
